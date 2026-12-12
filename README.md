@@ -22,7 +22,8 @@
 - Grafische Desktopumgebung
 - Dateimanager
 - Terminal
-- Browser mit stabiler Internetverbindung
+- Browser
+- Stabile Internetverbindung
 
 ## Benötigte Programme
 - Server
@@ -40,18 +41,18 @@
 ## Einrichten des Servers
 1. Lade Version "IQ4_XS" von [Qwen 3.5 27B](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF/tree/main) herunter
 2. Folge der Anleitung zum Build-Prozess von [llama.cpp](https://github.com/ggml-org/llama.cpp) für CUDA Toolkit
-3. Im Ordner von llama.cpp , öffne ein Terminal und navigiere zu `./build/bin` und führe `./llama-server --port 8492 -c {CTX_SIZE} --context-shift -m {/path/to/model} --temp 0.7 -ngl 999999999 --special --verbose-prompt --jinja` aus
+3. Im Ordner von llama.cpp , öffne ein Terminal und navigiere zu `./build/bin` und führe `./llama-server --port 8492 -c {CTX_SIZE} --context-shift -m {/path/to/model} --temp 0.7 -ngl 999999999 --special --verbose-prompt --jinja` aus. Hierbei steht `{CTX_SIZE}` für die Kontextgröße, `{/path/to/model}` für den Dateipfad zum Oberordner des LLM-Modells. Der Stadardwert für `{CTX_SIZE}` beträgt `98304`. Der Modellpfad ist individuell pro Machine und muss selbst gefunden werden. **Beide Platzhalter müssen mit einem Wert ersetzt werden, damit der Befehl funktioniert!**
 4. Öffne den Projektordner `llama-infer-backend-proxy` des Servers in IntelliJ IDEA, markiere das Projekt als "Sicher" falls ein Dialog erscheint
 5. Führe das Projekt via den grünen Pfeil neben Zeile `main()` in Datei `llama-infer-backend-proxy/src/main/kotlin/Main.kt` aus
 
 ## Einrichten des Clients
 1. Öffne den Projektordner `client` des Clients in Godot Engine, akzeptiere die Versionserhöhung falls ein Dialog erscheint
-2. Führe das Programm via den Pfeil oben links im Fenster aus
-3. Öffne das Einstellungsmenü des Clients und setze die Server-IP auf die Netzwerkadresse auf jene des selbst aufgesetzten Servers (Sollten Server und Client auf einem Gerät aktiv sein, nutze `localhost`)
+2. Führe das Programm via den Pfeil oben rechts im Fenster aus
+3. Öffne das Einstellungsmenü des Clients und setze die Server-IP auf die Netzwerkadresse zu jener des selbst aufgesetzten Servers (Sollten Server und Client auf einem Gerät aktiv sein, nutze `localhost`)
 
 ## Fehlerbehebung des Clients
 Es kann passieren, dass die Godot Engine eine Fehlermeldung zu `MarkdownLabel.gd` ausgibt und den Plugin deaktiviert. Ohne MarkdownLabel funktioniert das Anzeigen von Nachrichten nicht korrekt.
-Öffne in diesem Fall das Menü "Projekteinstellungen" bzw "Project Settings" im Reiter "Projekt" bzw "Project" oben links, navigiere zum Reiter "Plugins", und setze bei "MarkdownLabel" ein Häckchen. 
+Öffne in diesem Fall das Menü "Projekteinstellungen" bzw "Project Settings" im Reiter "Projekt" bzw "Project" oben links, navigiere zum Reiter "Plugins", und setze bei "MarkdownLabel" einen Haken um es zu aktivieren. 
 Nach schließen des Fensters sollte das Programm korrekt funktionieren.
 
 # Nutzung
