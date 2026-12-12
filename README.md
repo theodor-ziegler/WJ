@@ -32,7 +32,7 @@
   - JDK 21
   - IntelliJ IDEA
 - Client
-  - Godot Engine
+  - Godot Engine 4.6
 
 ## Erste Schritte
 1. Lade dieses Repo via das grüne "Code"-Menü als Zip-Datei herunter und extrahiere diese, oder klone dieses Repo via jegliche Git-kompatible Programme
@@ -46,13 +46,14 @@
 5. Führe das Projekt via den grünen Pfeil neben Zeile `main()` in Datei `llama-infer-backend-proxy/src/main/kotlin/Main.kt` aus
 
 ## Einrichten des Clients
-1. Öffne den Projektordner `client` des Clients in Godot Engine, akzeptiere die Versionserhöhung falls ein Dialog erscheint
-2. Führe das Programm via den Pfeil oben rechts im Fenster aus
-3. Öffne das Einstellungsmenü des Clients und setze die Server-IP auf die Netzwerkadresse zu jener des selbst aufgesetzten Servers (Sollten Server und Client auf einem Gerät aktiv sein, nutze `localhost`)
+1. Lade Godot Engine Version 4.6 herunter. **Neuere Versionen funktionieren nicht.**
+2. Öffne den Projektordner `client` des Clients in Godot Engine, akzeptiere die Versionserhöhung falls ein Dialog erscheint
+3. Führe das Programm via den Pfeil oben rechts im Fenster aus
+4. Öffne das Einstellungsmenü des Clients und setze die Server-IP auf die Netzwerkadresse zu jener des selbst aufgesetzten Servers (Sollten Server und Client auf einem Gerät aktiv sein, nutze `localhost`)
 
 ## Fehlerbehebung des Clients
 Es kann passieren, dass die Godot Engine eine Fehlermeldung zu `MarkdownLabel.gd` ausgibt und den Plugin deaktiviert. Ohne MarkdownLabel funktioniert das Anzeigen von Nachrichten nicht korrekt.
-Öffne in diesem Fall das Menü "Projekteinstellungen" bzw "Project Settings" im Reiter "Projekt" bzw "Project" oben links, navigiere zum Reiter ~~"Plugins"~~ Seit Godot 4.8: Reiter "Addons", und setze bei "MarkdownLabel" einen Haken um es zu aktivieren. 
+Öffne in diesem Fall das Menü "Projekteinstellungen" bzw "Project Settings" im Reiter "Projekt" bzw "Project" oben links, navigiere zum Reiter "Plugins", und setze bei "MarkdownLabel" einen Haken um es zu aktivieren. 
 Nach schließen des Fensters sollte das Programm korrekt funktionieren.
 
 # Nutzung
